@@ -20,4 +20,11 @@ k6 run -e CUSTOMER_TOKEN=<token> -e PRODUCT_ID=<productId> performance/k6-checko
 
 ## Latest Local Result
 
-Not executed yet. The scripts are ready, but benchmark results should be collected after the Docker environment, migrations and seed data are available.
+Not executed yet.
+
+Local blockers observed:
+
+- `k6` is not installed in the current environment.
+- Docker Desktop/daemon is not active, so the full PostgreSQL/Redis/RabbitMQ-backed API cannot be started locally yet.
+
+The scripts are ready, but benchmark results should be collected after the Docker environment, migrations and seed data are available.
