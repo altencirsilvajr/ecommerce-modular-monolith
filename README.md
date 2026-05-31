@@ -123,6 +123,8 @@ The system avoids distributed transactions. Each module commits its own local tr
 
 Users uses JWT Bearer tokens, refresh tokens and roles. `Admin` can manage products and stock, while `Customer` creates and views their own orders.
 
+Docker Compose enables a development-only seeded admin user: `admin@test.com` / `Password123!`.
+
 Authorization tests cover customer rejection on stock adjustment, ownership protection for order reads and administrative order access.
 
 ## Caching Strategy

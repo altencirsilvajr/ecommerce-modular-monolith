@@ -18,6 +18,7 @@ public static class Module
     public static IServiceCollection AddUsersModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.Configure<AdminSeedOptions>(configuration.GetSection(AdminSeedOptions.SectionName));
 
         var connectionString = configuration.GetConnectionString("Database") ??
                                "Host=localhost;Port=5432;Database=ecommerce;Username=ecommerce;Password=ecommerce";
@@ -27,6 +28,7 @@ public static class Module
         services.AddSingleton<IClock, SystemClock>();
         services.AddScoped<IJwtTokenService, JwtTokenService>();
         services.AddScoped<IUserAuthenticationService, UserAuthenticationService>();
+        services.AddScoped<IAdminUserSeeder, AdminUserSeeder>();
         services.AddScoped<IValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
         services.AddScoped<IValidator<LoginUserRequest>, LoginUserRequestValidator>();
         services.AddScoped<IValidator<RefreshTokenRequest>, RefreshTokenRequestValidator>();

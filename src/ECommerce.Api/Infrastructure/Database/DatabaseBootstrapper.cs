@@ -2,6 +2,7 @@ using ECommerce.Modules.Catalog.Infrastructure.Persistence;
 using ECommerce.Modules.Inventory.Infrastructure.Persistence;
 using ECommerce.Modules.Orders.Infrastructure.Persistence;
 using ECommerce.Modules.Payments.Infrastructure.Persistence;
+using ECommerce.Modules.Users.Application.Authentication;
 using ECommerce.Modules.Users.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -26,6 +27,8 @@ internal static class DatabaseBootstrapper
         await MigrateAsync<OrdersDbContext>(scope.ServiceProvider, logger);
         await MigrateAsync<InventoryDbContext>(scope.ServiceProvider, logger);
         await MigrateAsync<PaymentsDbContext>(scope.ServiceProvider, logger);
+
+        await scope.ServiceProvider.GetRequiredService<IAdminUserSeeder>().SeedAsync();
     }
 
     private static async Task MigrateAsync<TDbContext>(IServiceProvider serviceProvider, ILogger logger)

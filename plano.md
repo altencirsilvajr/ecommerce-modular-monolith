@@ -18,6 +18,7 @@ Fase Users iniciada:
 - cadastro e login;
 - refresh token e logout;
 - JWT Bearer e policies RBAC;
+- seed configuravel do primeiro Admin para ambiente Docker/dev;
 - endpoints `/api/v1/users/*`.
 
 Fase Catalog iniciada:
@@ -164,6 +165,7 @@ Fase Seguranca/Testes de autorizacao iniciada:
 - teste E2E garante que `Customer` nao ajusta estoque;
 - teste E2E garante que `Customer` nao consulta pedido de outro cliente;
 - teste E2E garante que `Admin` consegue consultar pedido administrativo;
+- teste de integracao garante seed configuravel do primeiro Admin;
 - validado com `dotnet format --verify-no-changes --no-restore`, `dotnet build` e `dotnet test`.
 
 Fase Validacao iniciada:
