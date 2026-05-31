@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="NetArchTest.Rules" Version="1.3.2" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ECommerce.Modules.Catalog\ECommerce.Modules.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\ECommerce.Modules.Inventory\ECommerce.Modules.Inventory.csproj" />
+    <ProjectReference Include="..\..\src\ECommerce.Modules.Orders\ECommerce.Modules.Orders.csproj" />
+    <ProjectReference Include="..\..\src\ECommerce.Modules.Payments\ECommerce.Modules.Payments.csproj" />
+    <ProjectReference Include="..\..\src\ECommerce.Modules.Users\ECommerce.Modules.Users.csproj" />
+    <ProjectReference Include="..\..\src\ECommerce.Shared\ECommerce.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

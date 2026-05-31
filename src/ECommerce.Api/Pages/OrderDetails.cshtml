@@ -1,0 +1,25 @@
+@page "/orders/{OrderId:guid}"
+@model ECommerce.Api.Pages.OrderDetailsModel
+@{
+    ViewData["Title"] = "Order";
+}
+
+@if (Model.Order is null)
+{
+  <section class="panel">
+    <h1>Order not found</h1>
+  </section>
+}
+else
+{
+  <section class="panel">
+    <h1>@Model.Order.Id</h1>
+    <p>Status: @Model.Order.Status</p>
+    <p>Total: @Model.Order.TotalAmount</p>
+    <h2>Items</h2>
+    @foreach (var item in Model.Order.Items)
+    {
+      <p>@item.ProductName - @item.Quantity x @item.Currency @item.UnitPrice</p>
+    }
+  </section>
+}

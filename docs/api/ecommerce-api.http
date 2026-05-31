@@ -1,0 +1,123 @@
+### Live health
+GET http://localhost:5000/health/live
+
+### Register customer
+POST http://localhost:5000/api/v1/users/register
+Content-Type: application/json
+
+{
+  "email": "customer@test.com",
+  "password": "Password123!"
+}
+
+### Login customer
+POST http://localhost:5000/api/v1/users/login
+Content-Type: application/json
+
+{
+  "email": "customer@test.com",
+  "password": "Password123!"
+}
+
+### Refresh token
+POST http://localhost:5000/api/v1/users/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Current user
+GET http://localhost:5000/api/v1/users/me
+Authorization: Bearer {{accessToken}}
+
+### Logout
+POST http://localhost:5000/api/v1/users/logout
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Get catalog
+GET http://localhost:5000/api/v1/catalog/products
+
+### Get product by id
+GET http://localhost:5000/api/v1/catalog/products/{{productId}}
+
+### Create product as Admin
+POST http://localhost:5000/api/v1/catalog/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Mechanical Keyboard",
+  "description": "RGB mechanical keyboard",
+  "sku": "KEYBOARD-001",
+  "price": 299.90,
+  "currency": "BRL"
+}
+
+### Update product as Admin
+PUT http://localhost:5000/api/v1/catalog/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Mechanical Keyboard Pro",
+  "description": "RGB mechanical keyboard with hot-swappable switches",
+  "sku": "KEYBOARD-001",
+  "price": 349.90,
+  "currency": "BRL"
+}
+
+### Activate product as Admin
+PATCH http://localhost:5000/api/v1/catalog/products/{{productId}}/activate
+Authorization: Bearer {{adminToken}}
+
+### Deactivate product as Admin
+PATCH http://localhost:5000/api/v1/catalog/products/{{productId}}/deactivate
+Authorization: Bearer {{adminToken}}
+
+### Get inventory by product
+GET http://localhost:5000/api/v1/inventory/products/{{productId}}
+Authorization: Bearer {{accessToken}}
+
+### Adjust stock as Admin
+POST http://localhost:5000/api/v1/inventory/products/{{productId}}/adjust
+Authorization: Bearer {{adminToken}}
+Idempotency-Key: stock-adjust-001
+Content-Type: application/json
+
+{
+  "quantity": 10,
+  "reason": "Initial stock"
+}
+
+### Create order as Customer
+POST http://localhost:5000/api/v1/orders
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: order-001
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productId": "{{productId}}",
+      "quantity": 1
+    }
+  ]
+}
+
+### Get my orders
+GET http://localhost:5000/api/v1/orders/my
+Authorization: Bearer {{accessToken}}
+
+### Get order by id
+GET http://localhost:5000/api/v1/orders/{{orderId}}
+Authorization: Bearer {{accessToken}}
+
+### Get payment by order
+GET http://localhost:5000/api/v1/payments/{{orderId}}
+Authorization: Bearer {{accessToken}}

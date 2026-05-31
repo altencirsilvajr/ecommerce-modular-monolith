@@ -1,0 +1,31 @@
+@page "/login"
+@model ECommerce.Api.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="panel">
+  <h1>Login</h1>
+  <form method="post">
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <label asp-for="Password"></label>
+    <input asp-for="Password" type="password" />
+    <button type="submit">Login</button>
+  </form>
+</section>
+
+@if (Model.Auth is not null)
+{
+  <section class="panel">
+    <h2>Session details</h2>
+    <p><strong>CustomerId:</strong> @Model.Auth.User.Id</p>
+    <p><strong>Access token expires:</strong> @Model.Auth.AccessTokenExpiresAt</p>
+    <p class="token">@Model.Auth.AccessToken</p>
+  </section>
+}
+
+@if (Model.Error is not null)
+{
+  <p class="error">@Model.Error</p>
+}

@@ -1,0 +1,55 @@
+using ECommerce.Modules.Orders.Domain.Orders;
+using ECommerce.Modules.Orders.Infrastructure.Persistence;
+using ECommerce.Shared.Events.Checkout;
+using ECommerce.Shared.Messaging;
+using Microsoft.EntityFrameworkCore;
+
+namespace ECommerce.Modules.Orders.Infrastructure.Messaging.Consumers;
+
+internal sealed class PaymentApprovedIntegrationEventConsumer : IIntegrationEventConsumer<PaymentApprovedIntegrationEvent>
+{
+    private const string ConsumerName = nameof(PaymentApprovedIntegrationEventConsumer);
+    private readonly OrdersDbContext _dbContext;
+
+    public PaymentApprovedIntegrationEventConsumer(OrdersDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
+
+    public async Task ConsumeAsync(PaymentApprovedIntegrationEvent integrationEvent, CancellationToken cancellationToken = default)
+    {
+        if (await _dbContext.InboxMessages.AnyAsync(message =>
+                message.MessageId == integrationEvent.Id &&
+                message.ConsumerName == ConsumerName &&
+                message.Status == InboxMessageStatus.Processed,
+                cancellationToken))
+        {
+            return;
+        }
+
+        var inboxMessage = InboxMessage.Start(integrationEvent.Id, ConsumerName, "Orders");
+        _dbContext.InboxMessages.Add(inboxMessage);
+
+        var order = await _dbContext.Orders.SingleOrDefaultAsync(order => order.Id == new OrderId(integrationEvent.OrderId), cancellationToken);
+        if (order is not null)
+        {
+            order.MarkPaymentApproved();
+            var confirmedEvent = new OrderConfirmedIntegrationEvent(
+                Guid.NewGuid(),
+                DateTimeOffset.UtcNow,
+                integrationEvent.CorrelationId,
+                order.Id.Value,
+                order.CustomerId.Value,
+                order.TotalAmount);
+
+            _dbContext.OutboxMessages.Add(OutboxMessage.Create(
+                "Orders",
+                nameof(OrderConfirmedIntegrationEvent),
+                confirmedEvent,
+                integrationEvent.CorrelationId));
+        }
+
+        inboxMessage.MarkProcessed(DateTimeOffset.UtcNow);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+    }
+}

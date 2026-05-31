@@ -1,0 +1,24 @@
+@page "/orders"
+@model ECommerce.Api.Pages.OrdersModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<section class="panel">
+  <h1>Orders</h1>
+  <form method="get">
+    <label asp-for="CustomerId"></label>
+    <input asp-for="CustomerId" />
+    <button type="submit">Load orders</button>
+  </form>
+</section>
+
+@foreach (var order in Model.Orders)
+{
+  <article class="order">
+    <h2>@order.Id</h2>
+    <p>Status: @order.Status</p>
+    <p>Total: @order.TotalAmount</p>
+    <a class="button" href="/orders/@order.Id?customerId=@Model.CustomerId">Details</a>
+  </article>
+}

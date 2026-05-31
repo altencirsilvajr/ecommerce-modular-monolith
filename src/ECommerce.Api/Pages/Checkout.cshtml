@@ -1,0 +1,33 @@
+@page "/checkout"
+@model ECommerce.Api.Pages.CheckoutModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<section class="panel">
+  <h1>Checkout</h1>
+  <form method="post">
+    <label asp-for="CustomerId"></label>
+    <input asp-for="CustomerId" />
+    <label asp-for="ProductId"></label>
+    <input asp-for="ProductId" />
+    <label asp-for="Quantity"></label>
+    <input asp-for="Quantity" type="number" min="1" />
+    <button type="submit">Create order</button>
+  </form>
+</section>
+
+@if (Model.Order is not null)
+{
+  <section class="panel">
+    <h2>Order accepted</h2>
+    <p><strong>OrderId:</strong> @Model.Order.Id</p>
+    <p><strong>Status:</strong> @Model.Order.Status</p>
+    <p><strong>Total:</strong> @Model.Order.TotalAmount</p>
+  </section>
+}
+
+@if (Model.Error is not null)
+{
+  <p class="error">@Model.Error</p>
+}

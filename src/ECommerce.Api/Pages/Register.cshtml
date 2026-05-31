@@ -1,0 +1,33 @@
+@page "/register"
+@model ECommerce.Api.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="panel">
+  <h1>Register</h1>
+  <form method="post">
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <label asp-for="Password"></label>
+    <input asp-for="Password" type="password" />
+    <button type="submit">Create account</button>
+  </form>
+</section>
+
+@if (Model.Auth is not null)
+{
+  <section class="panel">
+    <h2>Account created</h2>
+    <p><strong>CustomerId:</strong> @Model.Auth.User.Id</p>
+    <p><strong>Refresh token:</strong></p>
+    <p class="token">@Model.Auth.RefreshToken</p>
+    <p><strong>Access token:</strong></p>
+    <p class="token">@Model.Auth.AccessToken</p>
+  </section>
+}
+
+@if (Model.Error is not null)
+{
+  <p class="error">@Model.Error</p>
+}

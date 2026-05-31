@@ -1,0 +1,23 @@
+@page "/catalog/{ProductId:guid}"
+@model ECommerce.Api.Pages.ProductDetailsModel
+@{
+    ViewData["Title"] = "Product";
+}
+
+@if (Model.Product is null)
+{
+  <section class="panel">
+    <h1>Product not found</h1>
+  </section>
+}
+else
+{
+  <section class="panel">
+    <h1>@Model.Product.Name</h1>
+    <p class="muted">@Model.Product.Sku</p>
+    <p>@Model.Product.Description</p>
+    <p><strong>@Model.Product.Currency @Model.Product.Price</strong></p>
+    <p>Status: @Model.Product.Status</p>
+    <a class="button" href="/checkout?productId=@Model.Product.Id">Checkout</a>
+  </section>
+}
