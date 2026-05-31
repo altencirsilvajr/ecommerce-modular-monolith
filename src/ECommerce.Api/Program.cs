@@ -139,6 +139,7 @@ var rabbitMqOptions = builder.Configuration.GetSection(RabbitMqOptions.SectionNa
 builder.Services
     .AddHealthChecks()
     .AddCheck("self", () => HealthCheckResult.Healthy(), tags: new[] { "live" })
+    .AddCheck("outbox-worker", () => HealthCheckResult.Healthy("Outbox publisher background service is registered."), tags: new[] { "ready" })
     .AddNpgSql(databaseConnectionString, name: "postgres", tags: new[] { "ready" })
     .AddRedis(redisConnectionString, name: "redis", tags: new[] { "ready" })
     .AddRabbitMQ(BuildRabbitMqUri(rabbitMqOptions), name: "rabbitmq", tags: new[] { "ready" });

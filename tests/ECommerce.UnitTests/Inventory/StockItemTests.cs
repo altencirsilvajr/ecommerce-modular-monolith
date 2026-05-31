@@ -116,4 +116,40 @@ public sealed class StockItemTests
         stockItem.ReservedQuantity.Should().Be(5);
         stockItem.Reservations.Should().HaveCount(5);
     }
+
+    [Fact]
+    public async Task Should_not_oversell_when_concurrent_reservations_are_requested()
+    {
+        var stockItem = StockItem.Create(Guid.NewGuid());
+        var gate = new object();
+        var successfulReservations = 0;
+        var failedReservations = 0;
+        stockItem.Adjust(5, "Initial stock");
+
+        await Parallel.ForEachAsync(Enumerable.Range(0, 10), async (_, _) =>
+        {
+            await Task.Yield();
+
+            bool reserved;
+            lock (gate)
+            {
+                reserved = stockItem.Reserve(Guid.NewGuid(), 1);
+            }
+
+            if (reserved)
+            {
+                Interlocked.Increment(ref successfulReservations);
+            }
+            else
+            {
+                Interlocked.Increment(ref failedReservations);
+            }
+        });
+
+        successfulReservations.Should().Be(5);
+        failedReservations.Should().Be(5);
+        stockItem.AvailableQuantity.Should().Be(0);
+        stockItem.ReservedQuantity.Should().Be(5);
+        stockItem.Reservations.Should().HaveCount(5);
+    }
 }

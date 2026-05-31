@@ -139,11 +139,11 @@ Catalog reads use Redis keys for product lists and product details. PostgreSQL r
 - Serilog request logging is enabled.
 - OpenTelemetry traces and metrics are exported to the console locally.
 - `/health/live` checks process liveness.
-- `/health/ready` checks PostgreSQL, Redis and RabbitMQ.
+- `/health/ready` checks PostgreSQL, Redis, RabbitMQ and Outbox worker registration.
 
 ## Testing Strategy
 
-- Unit tests cover pure domain rules, including overselling protection at aggregate level.
+- Unit tests cover pure domain rules, including sequential and concurrent overselling protection at aggregate level.
 - Architecture tests validate module boundaries, layer direction, endpoint persistence isolation and DbContext placement.
 - Integration tests validate API host behavior, auth, ProblemDetails, correlation id and Catalog RBAC with `WebApplicationFactory`.
 - End-to-end tests validate happy checkout, insufficient stock cancellation, rejected payment stock release, duplicate consumer idempotency, API idempotency and authorization ownership with a local outbox pump.

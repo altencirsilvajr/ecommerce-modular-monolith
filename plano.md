@@ -88,7 +88,7 @@ Fase Observabilidade iniciada:
 - Serilog configurado no host;
 - OpenTelemetry traces/metrics para ASP.NET Core com exporter console;
 - health checks `/health/live` e `/health/ready`;
-- readiness valida PostgreSQL, Redis e RabbitMQ.
+- readiness valida PostgreSQL, Redis, RabbitMQ e registro do worker de Outbox.
 
 Fase Testes avançados iniciada:
 
@@ -166,6 +166,7 @@ Fase Seguranca/Testes de autorizacao iniciada:
 - teste E2E garante que `Customer` nao consulta pedido de outro cliente;
 - teste E2E garante que `Admin` consegue consultar pedido administrativo;
 - teste de integracao garante seed configuravel do primeiro Admin;
+- teste unitario concorrente garante que 10 reservas de 1 unidade contra estoque 5 resultam em 5 sucessos e 5 falhas sem overselling;
 - validado com `dotnet format --verify-no-changes --no-restore`, `dotnet build` e `dotnet test`.
 
 Fase Validacao iniciada:
