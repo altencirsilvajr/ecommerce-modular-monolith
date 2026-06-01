@@ -111,6 +111,8 @@ Each module has its own EF Core `DbContext` and initial migration. `OrdersDbCont
 
 State changes write integration events to the Outbox in the same local transaction. A background publisher sends pending messages to RabbitMQ. Consumers record processed messages in the Inbox to ignore duplicates.
 
+Inbox consumer names are module-qualified, so the same integration event can be handled independently by multiple modules without being mistaken for a duplicate delivery.
+
 ## API Idempotency
 
 `POST /api/v1/orders` and `POST /api/v1/inventory/products/{productId}/adjust` require an `Idempotency-Key` header. The same key with the same payload returns the previously stored response, while the same key with a different payload returns `409 Conflict`.

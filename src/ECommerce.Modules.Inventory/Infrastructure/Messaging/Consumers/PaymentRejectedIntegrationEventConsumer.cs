@@ -8,7 +8,7 @@ namespace ECommerce.Modules.Inventory.Infrastructure.Messaging.Consumers;
 
 internal sealed class PaymentRejectedIntegrationEventConsumer : IIntegrationEventConsumer<PaymentRejectedIntegrationEvent>
 {
-    private const string ConsumerName = nameof(PaymentRejectedIntegrationEventConsumer);
+    private const string ConsumerName = "Inventory.PaymentRejectedIntegrationEventConsumer";
     private readonly InventoryDbContext _dbContext;
 
     public PaymentRejectedIntegrationEventConsumer(InventoryDbContext dbContext)

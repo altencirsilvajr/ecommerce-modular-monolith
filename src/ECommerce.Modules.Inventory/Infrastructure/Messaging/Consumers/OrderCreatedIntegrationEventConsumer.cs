@@ -8,7 +8,7 @@ namespace ECommerce.Modules.Inventory.Infrastructure.Messaging.Consumers;
 
 internal sealed class OrderCreatedIntegrationEventConsumer : IIntegrationEventConsumer<OrderCreatedIntegrationEvent>
 {
-    private const string ConsumerName = nameof(OrderCreatedIntegrationEventConsumer);
+    private const string ConsumerName = "Inventory.OrderCreatedIntegrationEventConsumer";
     private readonly InventoryDbContext _dbContext;
     private readonly IStockService _stockService;
 

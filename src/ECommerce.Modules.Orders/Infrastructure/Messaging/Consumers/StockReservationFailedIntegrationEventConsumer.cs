@@ -8,7 +8,7 @@ namespace ECommerce.Modules.Orders.Infrastructure.Messaging.Consumers;
 
 internal sealed class StockReservationFailedIntegrationEventConsumer : IIntegrationEventConsumer<StockReservationFailedIntegrationEvent>
 {
-    private const string ConsumerName = nameof(StockReservationFailedIntegrationEventConsumer);
+    private const string ConsumerName = "Orders.StockReservationFailedIntegrationEventConsumer";
     private readonly OrdersDbContext _dbContext;
 
     public StockReservationFailedIntegrationEventConsumer(OrdersDbContext dbContext)

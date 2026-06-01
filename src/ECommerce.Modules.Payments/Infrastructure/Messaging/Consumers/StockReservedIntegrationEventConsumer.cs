@@ -9,7 +9,7 @@ namespace ECommerce.Modules.Payments.Infrastructure.Messaging.Consumers;
 
 internal sealed class StockReservedIntegrationEventConsumer : IIntegrationEventConsumer<StockReservedIntegrationEvent>
 {
-    private const string ConsumerName = nameof(StockReservedIntegrationEventConsumer);
+    private const string ConsumerName = "Payments.StockReservedIntegrationEventConsumer";
     private readonly PaymentsDbContext _dbContext;
     private readonly IPaymentService _paymentService;
 

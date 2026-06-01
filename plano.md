@@ -64,6 +64,7 @@ Fase Inbox/consumers iniciada:
 - modelo `InboxMessage` e status `Processing/Processed/Failed`;
 - mapeamento `shared.inbox_messages`;
 - consumers idempotentes para Inventory, Orders e Payments;
+- nomes de consumers qualificados por modulo para evitar colisao no Inbox compartilhado;
 - dispatcher local para processar eventos do checkout dentro do modular monolith.
 
 Fase RabbitMQ/MassTransit iniciada:

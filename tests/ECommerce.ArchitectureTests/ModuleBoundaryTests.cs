@@ -153,6 +153,38 @@ public sealed class ModuleBoundaryTests
         }
     }
 
+    [Fact]
+    public void Integration_event_consumers_should_have_unique_inbox_names()
+    {
+        var consumerNames = ModuleAssemblies
+            .SelectMany(assembly => assembly.GetTypes())
+            .Where(type => type.Namespace?.Contains(".Infrastructure.Messaging.Consumers", StringComparison.Ordinal) == true)
+            .Select(type => new
+            {
+                Type = type,
+                Field = type.GetField("ConsumerName", BindingFlags.NonPublic | BindingFlags.Static)
+            })
+            .Where(item => item.Field is not null)
+            .Select(item => new
+            {
+                item.Type,
+                Name = (string)item.Field!.GetRawConstantValue()!
+            })
+            .ToArray();
+
+        Assert.NotEmpty(consumerNames);
+
+        var duplicateNames = consumerNames
+            .GroupBy(item => item.Name)
+            .Where(group => group.Count() > 1)
+            .Select(group => group.Key)
+            .ToArray();
+
+        Assert.True(
+            duplicateNames.Length == 0,
+            $"Inbox consumer names must be unique across modules. Duplicates: {string.Join(", ", duplicateNames)}");
+    }
+
     private static void AssertNoDependency(Assembly assembly, string sourceNamespace, string forbiddenNamespace)
     {
         var result = Types
