@@ -118,8 +118,6 @@ Fase CI/Docker iniciada:
 - stack Docker validada com health checks `/health/live` e `/health/ready`;
 - health check RabbitMQ explicito via conectividade TCP para evitar incompatibilidade com `RabbitMQ.Client` 7.
 
-E2E completo, performance e documentação final serão adicionados em fases posteriores.
-
 Fase Documentacao/Performance iniciada:
 
 - ADRs `0001` a `0010` adicionados em `docs/adr`;
@@ -128,8 +126,6 @@ Fase Documentacao/Performance iniciada:
 - `performance/results.md` com metas, instrucoes e resultados locais;
 - teste k6 de catalogo executado via Docker contra stack real com p95 20.12ms e 0 falhas;
 - teste k6 de checkout executado via Docker contra stack real com p95 25.68ms e 0 falhas.
-
-E2E completo e testes com Testcontainers ainda serao adicionados em fases posteriores.
 
 Fase E2E iniciada:
 
@@ -141,8 +137,6 @@ Fase E2E iniciada:
 - pagamento recusado rejeita pedido e libera estoque;
 - consumer duplicado de `OrderCreatedIntegrationEvent` reserva estoque apenas uma vez;
 - teste unitario adicional cobre protecao contra overselling em multiplas reservas.
-
-Testcontainers reais, migrations/bootstrap e idempotencia de API ainda serao adicionados em fases posteriores.
 
 Fase Banco/Testcontainers iniciada:
 
@@ -188,4 +182,4 @@ Fase Validacao iniciada:
 - teste de integracao cobre `application/problem+json` para validacao;
 - validado com `dotnet format --verify-no-changes --no-restore`, `dotnet build` e `dotnet test`.
 
-Execucao real de Docker/Testcontainers e performance ainda sera adicionada em fases posteriores.
+Execucao real de Docker/Testcontainers e performance validada localmente.

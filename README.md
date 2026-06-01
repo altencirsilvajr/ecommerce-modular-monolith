@@ -149,7 +149,7 @@ Catalog reads use Redis keys for product lists and product details. PostgreSQL r
 - Integration tests validate API host behavior, auth, ProblemDetails, correlation id and Catalog RBAC with `WebApplicationFactory`.
 - End-to-end tests validate happy checkout, insufficient stock cancellation, rejected payment stock release, duplicate consumer idempotency, API idempotency and authorization ownership with a local outbox pump.
 - Testcontainers-backed integration validates PostgreSQL, Redis and RabbitMQ startup and applies module migrations when `RUN_TESTCONTAINERS=true`.
-- Executed performance tests are planned next.
+- Performance tests validate Catalog reads and checkout command latency with k6.
 
 ## Performance Considerations
 
