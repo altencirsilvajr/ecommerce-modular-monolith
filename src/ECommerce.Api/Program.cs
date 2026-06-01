@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using ECommerce.Api.Infrastructure.Database;
+using ECommerce.Api.Infrastructure.HealthChecks;
 using ECommerce.Api.Infrastructure.Messaging;
 using ECommerce.Api.Infrastructure.Observability;
 using ECommerce.Api.Infrastructure.Outbox;
@@ -149,7 +150,6 @@ builder.Services
 var databaseConnectionString = builder.Configuration.GetConnectionString("Database")
                                ?? "Host=localhost;Port=5432;Database=ecommerce;Username=ecommerce;Password=ecommerce";
 var redisConnectionString = builder.Configuration.GetConnectionString("Redis") ?? "localhost:6379";
-var rabbitMqOptions = builder.Configuration.GetSection(RabbitMqOptions.SectionName).Get<RabbitMqOptions>() ?? new RabbitMqOptions();
 
 builder.Services
     .AddHealthChecks()
@@ -157,7 +157,7 @@ builder.Services
     .AddCheck("outbox-worker", () => HealthCheckResult.Healthy("Outbox publisher background service is registered."), tags: new[] { "ready" })
     .AddNpgSql(databaseConnectionString, name: "postgres", tags: new[] { "ready" })
     .AddRedis(redisConnectionString, name: "redis", tags: new[] { "ready" })
-    .AddRabbitMQ(BuildRabbitMqUri(rabbitMqOptions), name: "rabbitmq", tags: new[] { "ready" });
+    .AddCheck<RabbitMqTcpHealthCheck>("rabbitmq", tags: new[] { "ready" });
 
 var jwtOptions = builder.Configuration
     .GetSection(JwtOptions.SectionName)
@@ -238,17 +238,6 @@ app.MapRazorPages();
 await app.MigrateDatabaseAsync();
 
 app.Run();
-
-static string BuildRabbitMqUri(RabbitMqOptions options)
-{
-    var username = Uri.EscapeDataString(options.Username);
-    var password = Uri.EscapeDataString(options.Password);
-    var virtualHost = options.VirtualHost == "/"
-        ? string.Empty
-        : Uri.EscapeDataString(options.VirtualHost.Trim('/'));
-
-    return $"amqp://{username}:{password}@{options.Host}:5672/{virtualHost}";
-}
 
 static Task WriteHealthResponseAsync(HttpContext context, HealthReport report)
 {

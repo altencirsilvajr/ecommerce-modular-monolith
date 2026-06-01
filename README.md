@@ -165,7 +165,7 @@ The API is exposed at `http://localhost:5000`. RabbitMQ management UI is exposed
 
 The Docker Compose API service sets `Database:AutoMigrate=true`, so module migrations are applied on startup in the container environment.
 
-`docker compose config` has been validated locally. Building and running containers requires Docker Desktop/daemon to be active.
+`docker compose config`, `docker compose build`, container startup and health checks have been validated locally. Compose ports can be overridden with environment variables such as `API_HTTP_PORT`, `POSTGRES_PORT`, `REDIS_PORT`, `RABBITMQ_PORT`, `RABBITMQ_MANAGEMENT_PORT`, `JAEGER_UI_PORT`, `OTLP_GRPC_PORT` and `OTLP_HTTP_PORT` when defaults are already in use.
 
 ## How to Run Tests
 
@@ -178,6 +178,8 @@ Dependency-backed Testcontainers tests are opt-in because they require Docker:
 ```bash
 RUN_TESTCONTAINERS=true dotnet test tests/ECommerce.IntegrationTests/ECommerce.IntegrationTests.csproj
 ```
+
+The Testcontainers integration suite has been validated locally with PostgreSQL, Redis and RabbitMQ.
 
 ## CI/CD Pipeline
 

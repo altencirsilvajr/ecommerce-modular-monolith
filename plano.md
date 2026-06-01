@@ -110,10 +110,13 @@ Fase CI/Docker iniciada:
 - `src/ECommerce.Api/Dockerfile`;
 - `.dockerignore`;
 - `docker-compose.yml` com API, PostgreSQL, Redis, RabbitMQ e Jaeger;
+- portas do Compose parametrizaveis por variaveis de ambiente para evitar conflito local;
 - workflow `.github/workflows/ci.yml` com restore, build, format check, test e docker build;
 - `docker compose config` validado localmente;
-- `docker info` indica Docker daemon indisponivel localmente (`dockerDesktopLinuxEngine` ausente);
-- `docker compose build api` pendente de ambiente com Docker daemon ativo.
+- `docker info` validado com Docker Desktop ativo;
+- `docker compose build` validado localmente;
+- stack Docker validada com health checks `/health/live` e `/health/ready`;
+- health check RabbitMQ explicito via conectividade TCP para evitar incompatibilidade com `RabbitMQ.Client` 7.
 
 E2E completo, performance e documentação final serão adicionados em fases posteriores.
 
@@ -148,7 +151,8 @@ Fase Banco/Testcontainers iniciada:
 - bootstrap `Database:AutoMigrate` no host;
 - `docker-compose.yml` ativa `Database__AutoMigrate=true` para a API;
 - teste Testcontainers opt-in sobe PostgreSQL, Redis e RabbitMQ e aplica migrations dos modulos em PostgreSQL;
-- `RUN_TESTCONTAINERS=true` habilita esses testes em ambientes com Docker.
+- `RUN_TESTCONTAINERS=true` habilita esses testes em ambientes com Docker;
+- suite Testcontainers validada localmente com Docker real.
 
 Fase Idempotencia de API iniciada:
 
