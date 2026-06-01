@@ -125,7 +125,9 @@ Fase Documentacao/Performance iniciada:
 - ADRs `0001` a `0010` adicionados em `docs/adr`;
 - README reestruturado com secoes obrigatorias, diagramas Mermaid, trade-offs e future improvements;
 - scripts k6 iniciais para catalogo e checkout;
-- `performance/results.md` com metas e instrucoes de execucao.
+- `performance/results.md` com metas, instrucoes e resultados locais;
+- teste k6 de catalogo executado via Docker contra stack real com p95 20.12ms e 0 falhas;
+- teste k6 de checkout executado via Docker contra stack real com p95 25.68ms e 0 falhas.
 
 E2E completo e testes com Testcontainers ainda serao adicionados em fases posteriores.
 

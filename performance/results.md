@@ -20,11 +20,41 @@ k6 run -e CUSTOMER_TOKEN=<token> -e PRODUCT_ID=<productId> performance/k6-checko
 
 ## Latest Local Result
 
-Not executed yet.
+Executed on 2026-06-01 against the Docker Compose stack running on local override ports.
 
-Local blockers observed:
+The Windows host did not have the `k6` binary installed, so both tests were executed with the `grafana/k6` Docker image.
 
-- `k6` is not installed in the current environment.
-- Docker Desktop/daemon is not active, so the full PostgreSQL/Redis/RabbitMQ-backed API cannot be started locally yet.
+### Catalog Read Test
 
-The scripts are ready, but benchmark results should be collected after the Docker environment, migrations and seed data are available.
+Command:
+
+```bash
+docker run --rm -i -v ${PWD}/performance:/scripts grafana/k6 run -e BASE_URL=http://host.docker.internal:5050 /scripts/k6-catalog-test.js
+```
+
+Result:
+
+- 1200 HTTP requests.
+- 0 failed requests.
+- `GET /api/v1/catalog/products` p95: 20.12ms.
+- Threshold `p(95)<200ms`: passed.
+
+### Checkout Command Test
+
+Command:
+
+```bash
+docker run --rm -i -v ${PWD}/performance:/scripts grafana/k6 run -e BASE_URL=http://host.docker.internal:5050 -e CUSTOMER_TOKEN=<token> -e PRODUCT_ID=<productId> /scripts/k6-checkout-test.js
+```
+
+Result:
+
+- 301 HTTP requests.
+- 0 failed requests.
+- `POST /api/v1/orders` p95: 25.68ms.
+- Threshold `p(95)<500ms`: passed.
+
+Notes:
+
+- Test data was prepared through the real API using the seeded admin user, a generated customer, a generated product and stock adjustment.
+- The checkout script validates command acceptance latency. End-to-end asynchronous settlement remains covered by automated E2E tests.
