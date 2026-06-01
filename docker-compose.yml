@@ -10,6 +10,7 @@ services:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ecommerce;Username=ecommerce;Password=ecommerce
       ConnectionStrings__Redis: redis:6379
       Database__AutoMigrate: "true"
+      Telemetry__OtlpEndpoint: http://jaeger:4317
       SeedAdmin__Enabled: "true"
       SeedAdmin__Email: admin@test.com
       SeedAdmin__Password: Password123!

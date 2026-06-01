@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using ECommerce.Api.Infrastructure.Database;
 using ECommerce.Api.Infrastructure.Messaging;
+using ECommerce.Api.Infrastructure.Observability;
 using ECommerce.Api.Infrastructure.Outbox;
 using ECommerce.Modules.Catalog;
 using ECommerce.Modules.Inventory;
@@ -54,6 +55,7 @@ builder.Services.AddProblemDetails(options =>
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<ICorrelationIdAccessor, CorrelationIdAccessor>();
 builder.Services.Configure<DatabaseOptions>(builder.Configuration.GetSection(DatabaseOptions.SectionName));
+builder.Services.Configure<TelemetryOptions>(builder.Configuration.GetSection(TelemetryOptions.SectionName));
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddCatalogModule(builder.Configuration);
 builder.Services.AddInventoryModule(builder.Configuration);
@@ -115,20 +117,33 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.Configuration = builder.Configuration.GetConnectionString("Redis") ?? "localhost:6379";
     options.InstanceName = "ecommerce:";
 });
+var telemetryOptions = builder.Configuration.GetSection(TelemetryOptions.SectionName).Get<TelemetryOptions>() ?? new TelemetryOptions();
+var otlpEndpointConfigured = Uri.TryCreate(telemetryOptions.OtlpEndpoint, UriKind.Absolute, out var otlpEndpoint);
+
 builder.Services
     .AddOpenTelemetry()
-    .ConfigureResource(resource => resource.AddService("ECommerce.Api"))
+    .ConfigureResource(resource => resource.AddService(telemetryOptions.ServiceName))
     .WithTracing(tracing =>
     {
         tracing
             .AddAspNetCoreInstrumentation()
             .AddConsoleExporter();
+
+        if (otlpEndpointConfigured)
+        {
+            tracing.AddOtlpExporter(options => options.Endpoint = otlpEndpoint!);
+        }
     })
     .WithMetrics(metrics =>
     {
         metrics
             .AddAspNetCoreInstrumentation()
             .AddConsoleExporter();
+
+        if (otlpEndpointConfigured)
+        {
+            metrics.AddOtlpExporter(options => options.Endpoint = otlpEndpoint!);
+        }
     });
 
 var databaseConnectionString = builder.Configuration.GetConnectionString("Database")

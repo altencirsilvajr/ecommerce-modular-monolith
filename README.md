@@ -137,7 +137,8 @@ Catalog reads use Redis keys for product lists and product details. PostgreSQL r
 - Correlation id flows into logs, tracing tags and initial Orders outbox events.
 - Invalid requests and domain failures are returned as `application/problem+json`.
 - Serilog request logging is enabled.
-- OpenTelemetry traces and metrics are exported to the console locally.
+- OpenTelemetry traces and metrics are exported to the console locally and can be exported through OTLP when `Telemetry:OtlpEndpoint` is configured.
+- Docker Compose points OTLP export to Jaeger at `http://jaeger:4317`; the Jaeger UI is exposed at `http://localhost:16686`.
 - `/health/live` checks process liveness.
 - `/health/ready` checks PostgreSQL, Redis, RabbitMQ and Outbox worker registration.
 
@@ -160,7 +161,7 @@ Performance scripts live under `performance/`. Targets include cached catalog re
 docker compose up --build
 ```
 
-The API is exposed at `http://localhost:5000`. RabbitMQ management UI is exposed at `http://localhost:15672`.
+The API is exposed at `http://localhost:5000`. RabbitMQ management UI is exposed at `http://localhost:15672`, and Jaeger is exposed at `http://localhost:16686`.
 
 The Docker Compose API service sets `Database:AutoMigrate=true`, so module migrations are applied on startup in the container environment.
 

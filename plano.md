@@ -87,6 +87,8 @@ Fase Observabilidade iniciada:
 - falhas de dominio retornam `application/problem+json` com `type`, `title`, `status`, `detail` e `traceId`;
 - Serilog configurado no host;
 - OpenTelemetry traces/metrics para ASP.NET Core com exporter console;
+- exporter OTLP opcional configurado por `Telemetry:OtlpEndpoint`;
+- Docker Compose aponta OTLP para Jaeger em `http://jaeger:4317`;
 - health checks `/health/live` e `/health/ready`;
 - readiness valida PostgreSQL, Redis, RabbitMQ e registro do worker de Outbox.
 
