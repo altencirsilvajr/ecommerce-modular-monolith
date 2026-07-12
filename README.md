@@ -163,6 +163,31 @@ Performance scripts live under `performance/`. Targets include cached catalog re
 docker compose up --build
 ```
 
+On PowerShell, use isolated ports when other local laboratories already use
+the defaults:
+
+```powershell
+$env:API_HTTP_PORT='16000'
+$env:POSTGRES_PORT='16432'
+$env:REDIS_PORT='17379'
+$env:RABBITMQ_PORT='17673'
+$env:RABBITMQ_MANAGEMENT_PORT='17674'
+$env:JAEGER_UI_PORT='17686'
+$env:OTLP_GRPC_PORT='14317'
+$env:OTLP_HTTP_PORT='14318'
+docker compose up --build -d
+```
+
+With these ports, inspect the running laboratory at:
+
+- API health: `http://localhost:16000/health/ready`
+- Swagger: `http://localhost:16000/swagger`
+- RabbitMQ management: `http://localhost:17674`
+- Jaeger: `http://localhost:17686`
+
+See [`docs/local-run-evidence.md`](docs/local-run-evidence.md) for a recorded
+end-to-end local validation.
+
 The API is exposed at `http://localhost:5000`. RabbitMQ management UI is exposed at `http://localhost:15672`, and Jaeger is exposed at `http://localhost:16686`.
 
 The Docker Compose API service sets `Database:AutoMigrate=true`, so module migrations are applied on startup in the container environment.
