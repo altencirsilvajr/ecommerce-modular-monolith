@@ -10,3 +10,7 @@ coverage/
 *.log
 .env
 .DS_Store
+
+# Local start script runtime artifacts
+.local-pids/
+.local-logs/
